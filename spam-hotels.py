@@ -1,9 +1,12 @@
+import time
+
 import requests
 import json
 import re
 import random
 import itertools
 import string
+import time
 
 url = "https://krasnayapolyanaresort.ru/feedback"
 
@@ -27,12 +30,10 @@ locations = [
 ]
 
 queries = [
-    "Offer",
     "Request",
     "Review",
     "Complaint",
-    "Comment",
-    "Question"
+    "Comment"
 ]
 
 def get_name(my_sex):
@@ -402,68 +403,71 @@ def generate_complaints():
 
 # Main programm
 
-# Генерируем жалобу
-complaints = generate_complaints()
+while True:
+    # Генерируем жалобу
+    complaints = generate_complaints()
 
-# Получаем случайный пол туриста
-my_choice = random.choice(sex)
+    # Получаем случайный пол туриста
+    my_choice = random.choice(sex)
 
-# Получаем фамилию
-surname = get_surname(my_choice)
+    # Получаем фамилию
+    surname = get_surname(my_choice)
 
-# Заполняем JSON объект с данными
-data = {
-    'name': get_name(my_choice),
-    'fio': surname,
-    'phone': get_phone_number(),
-    'email': generate_email(surname),
-    'location': random.choice(locations),
-    'category': random.choice(queries),
-    'text': random.choice(complaints),
-    'file-feedback-form': "[]",
-    'checkbox-polycy': '["agree-policy"]'
-}
+    # Заполняем JSON объект с данными
+    data = {
+        'name': get_name(my_choice),
+        'fio': surname,
+        'phone': get_phone_number(),
+        'email': generate_email(surname),
+        'location': random.choice(locations),
+        'category': random.choice(queries),
+        'text': random.choice(complaints),
+        'file-feedback-form': "[]",
+        'checkbox-polycy': '["agree-policy"]'
+    }
 
-# Делаем первый запрос, для получения cookie и webhook адреса
-response = requests.get(url)
+    # Делаем первый запрос, для получения cookie и webhook адреса
+    response = requests.get(url)
 
-# Cookie
-my_cookie = response.cookies.values()
+    # Cookie
+    my_cookie = response.cookies.values()
 
-# Cookei для ответа
-cookies = {
-    "_yasc": f"{my_cookie}"
-}
+    # Cookei для ответа
+    cookies = {
+        "_yasc": f"{my_cookie}"
+    }
 
-# Формируем webhook URL
-wh_url = get_webhook_url(response) + '/feedback'
+    # Формируем webhook URL
+    wh_url = get_webhook_url(response) + '/feedback'
 
-print(data)
-print(wh_url)
+    print(data)
+    print(wh_url)
 
-# # POST-запрос
-# response = requests.post(
-#     wh_url,
-#     json=data,
-#     cookies=cookies,
-#     headers=headers,
-#     timeout=30
-# )
-#
-# # Код ответа
-# print("Status:", response.status_code)
-#
-# # Заголовки ответа
-# print("Headers:", response.headers)
-#
-# # Тело ответа
-# print("Response:", response.text)
-#
-# # Если сервер вернул JSON
-# try:
-#     result = response.json()
-#     print("JSON:", result)
-# except requests.exceptions.JSONDecodeError:
-#     print("Ответ не является JSON")
-#
-#
+    # # POST-запрос
+    # response = requests.post(
+    #     wh_url,
+    #     json=data,
+    #     cookies=cookies,
+    #     headers=headers,
+    #     timeout=30
+    # )
+    #
+    # # Код ответа
+    # print("Status:", response.status_code)
+    #
+    # # Заголовки ответа
+    # print("Headers:", response.headers)
+    #
+    # # Тело ответа
+    # print("Response:", response.text)
+    #
+    # # Если сервер вернул JSON
+    # try:
+    #     result = response.json()
+    #     print("JSON:", result)
+    # except requests.exceptions.JSONDecodeError:
+    #     print("Ответ не является JSON")
+    #
+    #
+    print("\n#################### END CIRCLE #################\n")
+    time.sleep(30)
