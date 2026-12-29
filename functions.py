@@ -3,6 +3,8 @@ import string
 import re
 import itertools
 
+from data import COMPLAINT_CATEGORIES, BEGINNINGS, IMPACTS, ENDINGS
+
 def get_name(my_sex):
 
     male_names = [
@@ -366,3 +368,50 @@ def generate_complaints():
     random.shuffle(complaints)
 
     return complaints[:500]
+
+def generate_complaints2(count=500, category=None):
+
+    categories = (
+        {category: COMPLAINT_CATEGORIES[category]}
+        if category in COMPLAINT_CATEGORIES
+        else COMPLAINT_CATEGORIES
+    )
+
+    complaints = []
+
+    for _ in range(count):
+
+        category_name = random.choice(list(categories.keys()))
+        category_data = categories[category_name]
+
+        beginning = random.choice(BEGINNINGS)
+        problem = random.choice(category_data["problems"])
+        detail = random.choice(category_data["details"])
+        impact = random.choice(IMPACTS)
+        ending = random.choice(ENDINGS)
+
+        # Разная структура отзывов
+        templates = [
+            f"{beginning}. {problem}. {impact} {ending}",
+
+            f"{beginning} столкнулись со следующей проблемой: "
+            f"{problem}. {detail} {ending}",
+
+            f"{problem.capitalize()}. {detail} "
+            f"{impact} {ending}",
+
+            f"{beginning}. {problem}. {detail} "
+            f"{impact}",
+
+            f"{beginning}. {detail} {problem}. "
+            f"{impact} {ending}"
+        ]
+
+        complaint = random.choice(templates)
+
+        complaints.append({
+            "category": category_name,
+            "text": complaint
+        })
+
+    return complaints

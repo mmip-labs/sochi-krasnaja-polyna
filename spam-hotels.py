@@ -3,7 +3,7 @@ import random
 import time
 
 from functions import get_name, get_surname, generate_email, get_phone_number
-from functions import get_webhook_url, generate_complaints
+from functions import get_webhook_url, generate_complaints, generate_complaints2
 
 from data import locations, queries
 
@@ -28,12 +28,17 @@ complaints = generate_complaints()
 
 
 while True:
+    complaints = generate_complaints2(500)
 
     # Получаем случайный пол туриста
     my_choice = random.choice(sex)
 
     # Получаем фамилию
     surname = get_surname(my_choice)
+
+    complaint = random.choice(complaints)
+    complaint_data = f'{complaint["category"]}. {complaint["text"]}'
+    print(complaint_data)
 
     # Заполняем JSON объект с данными
     data = {
@@ -43,7 +48,7 @@ while True:
         'email': generate_email(surname),
         'location': random.choice(locations),
         'category': random.choice(queries),
-        'text': random.choice(complaints),
+        'text': complaint_data,
         'file-feedback-form': "[]",
         'checkbox-polycy': '["agree-policy"]'
     }
