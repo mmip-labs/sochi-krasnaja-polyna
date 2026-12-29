@@ -3,7 +3,7 @@ import random
 import time
 
 from functions import get_name, get_surname, generate_email, get_phone_number
-from functions import get_webhook_url, generate_complaints
+from functions import get_webhook_url
 from functions_ski import generate_instructor_complaints
 
 from data import locations, queries
