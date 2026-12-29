@@ -3,7 +3,7 @@ import random
 import time
 
 from functions import get_name, get_surname, generate_email, get_phone_number
-from functions import get_webhook_url, generate_complaints, generate_complaints2
+from functions import get_webhook_url, generate_complaints
 
 from data import locations, queries
 
@@ -28,7 +28,7 @@ complaints = generate_complaints()
 
 
 while True:
-    complaints = generate_complaints2(500)
+    complaints = generate_complaints(500)
 
     # Получаем случайный пол туриста
     my_choice = random.choice(sex)

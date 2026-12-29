@@ -4,8 +4,10 @@ import time
 
 from functions import get_name, get_surname, generate_email, get_phone_number
 from functions import get_webhook_url, generate_complaints
+from functions_ski import generate_instructor_complaints
 
 from data import locations, queries
+
 
 url = "https://krasnayapolyanaresort.ru/feedback"
 
@@ -20,10 +22,13 @@ headers = {
 
 # Main programm
 
-# Генерируем жалобу
-complaints = generate_complaints()
-
 while True:
+    # 500 тестовых обращений по всем категориям
+    complaints = generate_instructor_complaints(500)
+
+    complaint = random.choice(complaints)
+    complaint_data = f'{complaint["category"]}. {complaint["text"]}'
+    print(complaint_data)
 
     # Получаем случайный пол туриста
     my_choice = random.choice(sex)
@@ -39,7 +44,7 @@ while True:
         'email': generate_email(surname),
         'location': "Ski slopes",
         'category': random.choice(queries),
-        'text': random.choice(complaints),
+        'text': complaint_data,
         'file-feedback-form': "[]",
         'checkbox-polycy': '["agree-policy"]'
     }
