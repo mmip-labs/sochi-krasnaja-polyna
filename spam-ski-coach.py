@@ -22,6 +22,8 @@ headers = {
 
 # Main programm
 
+counter = 1
+
 while True:
     # 500 тестовых обращений по всем категориям
     complaints = generate_instructor_complaints(500)
@@ -92,5 +94,6 @@ while True:
         print("Ответ не является JSON")
 
 
-    print("\n#################### END CIRCLE #################\n")
+    print(f"\n#################### END CIRCLE {counter} #################\n")
+    counter+=1
     time.sleep(45)

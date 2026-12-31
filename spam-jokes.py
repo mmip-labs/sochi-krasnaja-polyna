@@ -26,6 +26,7 @@ headers = {
 # Генерируем жалобу
 complaints = generate_complaints()
 
+counter = 1
 
 while True:
 
@@ -96,5 +97,6 @@ while True:
         print("Ответ не является JSON")
 
 
-    print("\n#################### END CIRCLE #################\n")
+    print(f"\n#################### END CIRCLE {counter} #################\n")
+    counter+=1
     time.sleep(45)
