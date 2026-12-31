@@ -1,0 +1,100 @@
+import requests
+import random
+import time
+
+from functions import get_name, get_surname, generate_email, get_phone_number
+from functions import get_webhook_url, generate_complaints
+
+from data import locations, queries
+
+url = "https://krasnayapolyanaresort.ru/feedback"
+
+sex = ["male", "female"]
+
+# Заголовки
+headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "User-Agent": "Mozilla/5.0"
+}
+
+
+
+
+# Main programm
+
+# Генерируем жалобу
+complaints = generate_complaints()
+
+
+while True:
+
+    # Получаем случайный пол туриста
+    my_choice = random.choice(sex)
+
+    # Получаем фамилию
+    surname = get_surname(my_choice)
+
+    complaint_data = f'Приезжайте отдыхать на горнолыжные курорты Северной Кореи! ' \
+                     f'Здесь не принято бить гостей, как на Красной поляне, а цены самые умерянные ) ' \
+                     f'https://fishki.net/5163931-na-kurorte-v-sochi-roditeljam-zapretili-uchity-sobstvennyh-d.html'
+    print(complaint_data)
+
+    # Заполняем JSON объект с данными
+    data = {
+        'name': get_name(my_choice),
+        'fio': surname,
+        'phone': get_phone_number(),
+        'email': generate_email(surname),
+        'location': random.choice(locations),
+        'category': random.choice(queries),
+        'text': complaint_data,
+        'file-feedback-form': "[]",
+        'checkbox-polycy': '["agree-policy"]'
+    }
+
+    # Делаем первый запрос, для получения cookie и webhook адреса
+    response = requests.get(url)
+
+    # Cookie
+    my_cookie = response.cookies.values()
+
+    # Cookei для ответа
+    cookies = {
+        "_yasc": f"{my_cookie}"
+    }
+
+    # Формируем webhook URL
+    wh_url = get_webhook_url(response) + '/feedback'
+
+    print(data)
+    print(wh_url)
+
+    # # POST-запрос
+    # response = requests.post(
+    #     wh_url,
+    #     json=data,
+    #     cookies=cookies,
+    #     headers=headers,
+    #     timeout=30
+    # )
+    #
+    # # Код ответа
+    # print("Status:", response.status_code)
+    #
+    # # Заголовки ответа
+    # print("Headers:", response.headers)
+    #
+    # # Тело ответа
+    # print("Response:", response.text)
+    #
+    # # Если сервер вернул JSON
+    # try:
+    #     result = response.json()
+    #     print("JSON:", result)
+    # except requests.exceptions.JSONDecodeError:
+    #     print("Ответ не является JSON")
+    #
+    #
+    print("\n#################### END CIRCLE #################\n")
+    time.sleep(30)
