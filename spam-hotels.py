@@ -38,7 +38,8 @@ while True:
     surname = get_surname(my_choice)
 
     complaint = random.choice(complaints)
-    complaint_data = f'{complaint["category"]}. {complaint["text"]}'
+    #complaint_data = f'{complaint["category"]}. {complaint["text"]}'
+    complaint_data = f'{complaint["text"]}'
     print(complaint_data)
 
     # Заполняем JSON объект с данными
