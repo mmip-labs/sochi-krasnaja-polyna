@@ -29,7 +29,8 @@ while True:
     complaints = generate_instructor_complaints(500)
 
     complaint = random.choice(complaints)
-    complaint_data = f'{complaint["category"]}. {complaint["text"]}'
+    #complaint_data = f'{complaint["category"]}. {complaint["text"]}'
+    complaint_data = f'{complaint["text"]}'
     print(complaint_data)
 
     # Получаем случайный пол туриста
