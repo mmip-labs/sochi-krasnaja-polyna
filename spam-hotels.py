@@ -70,31 +70,31 @@ while True:
     print(data)
     print(wh_url)
 
-    # # POST-запрос
-    # response = requests.post(
-    #     wh_url,
-    #     json=data,
-    #     cookies=cookies,
-    #     headers=headers,
-    #     timeout=30
-    # )
-    #
-    # # Код ответа
-    # print("Status:", response.status_code)
-    #
-    # # Заголовки ответа
-    # print("Headers:", response.headers)
-    #
-    # # Тело ответа
-    # print("Response:", response.text)
-    #
-    # # Если сервер вернул JSON
-    # try:
-    #     result = response.json()
-    #     print("JSON:", result)
-    # except requests.exceptions.JSONDecodeError:
-    #     print("Ответ не является JSON")
-    #
-    #
+    # POST-запрос
+    response = requests.post(
+        wh_url,
+        json=data,
+        cookies=cookies,
+        headers=headers,
+        timeout=30
+    )
+
+    # Код ответа
+    print("Status:", response.status_code)
+
+    # Заголовки ответа
+    print("Headers:", response.headers)
+
+    # Тело ответа
+    print("Response:", response.text)
+
+    # Если сервер вернул JSON
+    try:
+        result = response.json()
+        print("JSON:", result)
+    except requests.exceptions.JSONDecodeError:
+        print("Ответ не является JSON")
+
+
     print("\n#################### END CIRCLE #################\n")
     time.sleep(30)
