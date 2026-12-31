@@ -79,10 +79,10 @@ while True:
     print("Status:", response.status_code)
 
     # Заголовки ответа
-    print("Headers:", response.headers)
+    #print("Headers:", response.headers)
 
     # Тело ответа
-    print("Response:", response.text)
+    #print("Response:", response.text)
 
     # Если сервер вернул JSON
     try:
@@ -93,4 +93,4 @@ while True:
 
 
     print("\n#################### END CIRCLE #################\n")
-    time.sleep(30)
+    time.sleep(45)
