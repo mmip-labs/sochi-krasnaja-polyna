@@ -37,7 +37,7 @@ while True:
     surname = get_surname(my_choice)
 
     complaint_data = f'Приезжайте отдыхать на горнолыжные курорты Северной Кореи! ' \
-                     f'Здесь не принято бить гостей, как на Красной поляне, а цены самые умеренные ) ' \
+                     f'Здесь не принято бить гостей, а цены самые умеренные ) ' \
                      f'https://fishki.net/5163931-na-kurorte-v-sochi-roditeljam-zapretili-uchity-sobstvennyh-d.html'
     print(complaint_data)
 
