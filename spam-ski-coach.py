@@ -53,7 +53,14 @@ while True:
     }
 
     # Делаем первый запрос, для получения cookie и webhook адреса
-    response = requests.get(url, headers=headers)
+    try:
+        # Делаем первый запрос, для получения cookie и webhook адреса
+        response = requests.get(url, headers=headers)
+    except requests.exceptions.RequestException as e:
+        print(f"Ошибка запроса: {e}")
+        time.sleep(30)
+        continue
+
 
     # Cookie
     my_cookie = response.cookies.values()
@@ -70,13 +77,19 @@ while True:
     print(wh_url)
 
     # POST-запрос
-    response = requests.post(
-        wh_url,
-        json=data,
-        cookies=cookies,
-        headers=headers,
-        timeout=30
-    )
+    try:
+        response = requests.post(
+            wh_url,
+            json=data,
+            cookies=cookies,
+            headers=headers,
+            timeout=30
+        )
+    except requests.exceptions.RequestException as e:
+        print(f"Ошибка запроса: {e}")
+        time.sleep(30)
+        continue
+
 
     # Код ответа
     print("Status:", response.status_code)
