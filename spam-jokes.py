@@ -54,24 +54,25 @@ while True:
         'checkbox-polycy': '["agree-policy"]'
     }
 
-    try:
-        # Делаем первый запрос, для получения cookie и webhook адреса
-        response = requests.get(url, headers=headers)
-    except requests.exceptions.RequestException as e:
-        print(f"Ошибка запроса: {e}")
-        time.sleep(30)
-        continue
-
-    # Cookie
-    my_cookie = response.cookies.values()
-
-    # Cookei для ответа
-    cookies = {
-        "_yasc": f"{my_cookie}"
-    }
-
-    # Формируем webhook URL
-    wh_url = get_webhook_url(response) + '/feedback'
+    # try:
+    #     # Делаем первый запрос, для получения cookie и webhook адреса
+    #     response = requests.get(url, headers=headers)
+    # except requests.exceptions.RequestException as e:
+    #     print(f"Ошибка запроса: {e}")
+    #     time.sleep(30)
+    #     continue
+    #
+    # # Cookie
+    # my_cookie = response.cookies.values()
+    #
+    # # Cookei для ответа
+    # cookies = {
+    #     "_yasc": f"{my_cookie}"
+    # }
+    #
+    # # Формируем webhook URL
+    # wh_url = get_webhook_url(response) + '/feedback'
+    wh_url = 'https://n8n.krasnayapolyanaresort.ru/webhook/50bd17c1-afe0-4c61-a778-3cc01df5c551/feedback'
 
     print(data)
     print(wh_url)
@@ -81,7 +82,7 @@ while True:
         response = requests.post(
             wh_url,
             json=data,
-            cookies=cookies,
+            #cookies=cookies,
             headers=headers,
             timeout=30
         )
